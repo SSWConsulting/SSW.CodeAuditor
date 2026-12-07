@@ -7,6 +7,9 @@
 	"env": { "node": true, "browser": true, "es6": true },
 	"extends": "eslint:recommended",
 	"rules": {
+		// Warn on async promise executors (new in eslint:recommended since ESLint 6, existing code uses them)
+		"no-async-promise-executor": 1,
+
 		// Removed rule "disallow the use of console" from recommended eslint rules
 		"no-console": "off",
 
