@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const azure = require('azure-storage');
 const R = require('ramda');
 
@@ -20,24 +21,7 @@ exports.replaceProp = (data, entity) => {
 	return toreturn;
 };
 
-exports.newGuid = () => {
-	const S4 = () =>
-		(((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-	return (
-		S4() +
-		S4() +
-		'-' +
-		S4() +
-		'-4' +
-		S4().substr(0, 3) +
-		'-' +
-		S4() +
-		'-' +
-		S4() +
-		S4() +
-		S4()
-	).toLowerCase();
-};
+exports.newGuid = () => crypto.randomUUID();
 
 exports.getErrorAndWarnCount = R.pipe(
 	R.values,
