@@ -5,7 +5,7 @@ const net = require('net');
 const fetch = require('node-fetch');
 
 const MAX_REDIRECTS = 5;
-const FUNCTION_HOST_SUFFIX = '-sswlinkauditor-c1131.cloudfunctions.net';
+const FUNCTION_PROJECT = 'sswlinkauditor-c1131';
 
 // Addresses that must never be reachable through a user supplied URL
 // (loopback, private, link-local incl. cloud metadata, CGNAT, multicast, reserved)
@@ -33,6 +33,15 @@ const blockedAddresses = new net.BlockList();
 	['fe80::', 10], // link-local
 	['ff00::', 8], // multicast
 ].forEach(([address, prefix]) => blockedAddresses.addSubnet(address, prefix, 'ipv6'));
+
+// This API's own Cloud Functions host: <region>-<project>.cloudfunctions.net
+const isFunctionHost = (hostname) => {
+	const [subdomain, ...domain] = hostname.split('.');
+	return (
+		domain.join('.') === 'cloudfunctions.net' &&
+		(subdomain === FUNCTION_PROJECT || subdomain.endsWith(`-${FUNCTION_PROJECT}`))
+	);
+};
 
 const IPV4_MAPPED = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i;
 
@@ -92,7 +101,7 @@ const assertPublicUrl = (target) => {
 		hostname === 'localhost' ||
 		hostname.endsWith('.localhost') ||
 		hostname.endsWith('.internal') ||
-		hostname.endsWith(FUNCTION_HOST_SUFFIX)
+		isFunctionHost(hostname)
 	) {
 		throw new Error('Cannot fetch from internal host');
 	}

@@ -51,6 +51,7 @@ describe('assertPublicUrl', () => {
 		'https://8.8.8.8/',
 		// must not be caught by a substring match on the function host
 		'https://sswlinkauditor-c1131.cloudfunctions.net.example.com/',
+		'https://us-central1-otherproject.cloudfunctions.net/',
 	])('accepts %s', (url) => {
 		expect(() => assertPublicUrl(new URL(url))).not.toThrow();
 	});
