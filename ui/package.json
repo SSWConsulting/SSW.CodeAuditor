@@ -17,7 +17,7 @@
     "@rollup/plugin-commonjs": "^25.0.8",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@rollup/plugin-replace": "^5.0.7",
-    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-terser": "^1.1.0",
     "autoprefixer": "^10.4.20",
     "dotenv": "^16.4.7",
     "postcss": "^8.5.3",
@@ -37,7 +37,6 @@
     "date-fns": "^2.30.0",
     "export-to-csv": "^1.4.0",
     "firebase": "^11.4.0",
-    "firebase-tools": "^13.32.0",
     "github-markdown-css": "^5.8.1",
     "js-beautify": "^1.15.4",
     "lighthouse-viewer": "^0.1.235",
@@ -50,5 +49,9 @@
     "svelte-navigator": "^3.2.2",
     "svelte-preprocess": "^5.1.4",
     "svelte-router-spa": "^7.0.1"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6",
+    "decode-uri-component": "^0.5.1"
   }
 }

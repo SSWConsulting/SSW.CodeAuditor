@@ -2,6 +2,7 @@ const functions = require('firebase-functions');
 const express = require('express');
 const R = require('ramda');
 const fetch = require('node-fetch');
+const { safeFetch } = require('./safeFetch');
 const Queue = require('better-queue');
 require('dotenv').config();
 
@@ -144,23 +145,16 @@ app.get('/allscans', async (req, res) => {
 });
 
 app.get('/viewsource', async (req, res) => {
-	const target = new URL(req.query.url);
-	const functionHost = '-sswlinkauditor-c1131.cloudfunctions.net';
-
-	// Disallow fetching from same host to prevent request forgery
-	if (target.hostname.includes(functionHost) || target.hostname === 'localhost') {
-		res.send('Cannot fetch from internal host');
-		return;
-	}
-
-	const resp = await fetch(target.href).catch((err) => {
+	// safeFetch only allows public http(s) hosts to prevent request forgery
+	try {
+		const resp = await safeFetch(req.query.url);
+		if (resp.ok) {
+			res.send(await resp.text());
+		} else {
+			res.send(`Failed to load source: ${resp.status} - ${resp.statusText}`);
+		}
+	} catch (err) {
 		res.send(`Failed to load source: ${err.message}`);
-	});
-	if (resp.ok) {
-		const source = await resp.text();
-		res.send(source);
-	} else {
-		res.send(`Failed to load source: ${resp.status} - ${resp.statusText}`);
 	}
 });
 

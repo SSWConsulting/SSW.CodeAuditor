@@ -47,6 +47,8 @@ const evaluateScript = (code, script) => {
 		},
 		require: {
 			external: true,
+			// only allow rule scripts to require modules shipped with this tool
+			root: path.join(__dirname, '..'),
 		},
 	});
 	try {
