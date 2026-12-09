@@ -16,14 +16,14 @@ RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o /go/bin/sswlinkau
 ############################
 # Build the nodejs app
 ############################
-FROM node:20-bookworm AS nodeBuilder
+FROM node:22-bookworm AS nodeBuilder
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm install
 RUN node -v
 COPY *.js ./
 
-FROM node:20-bookworm-slim
+FROM node:22-bookworm-slim
 
 # Install utilities
 RUN apt-get update --fix-missing && apt-get -y upgrade && apt-get install -y git wget gnupg && apt-get clean

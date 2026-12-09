@@ -16,7 +16,7 @@
 
 ## Required Tools
 
-- Install Node.js v20 via [NodeJs](https://nodejs.org/en/)
+- Install Node.js v22 via [NodeJs](https://nodejs.org/en/)
 - Install Docker Desktop via [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ## Change flow
