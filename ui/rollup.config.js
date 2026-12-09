@@ -85,6 +85,14 @@ export default {
     // instead of npm run dev), minify
     production && terser(),
   ],
+  // An import that can't be resolved is left out of the bundle and expected
+  // as a browser global, which breaks the whole page at runtime. Fail the build.
+  onwarn(warning, warn) {
+    if (warning.code === "UNRESOLVED_IMPORT") {
+      throw new Error(warning.message);
+    }
+    warn(warning);
+  },
   watch: {
     clearScreen: false,
   },

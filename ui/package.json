@@ -40,6 +40,7 @@
     "github-markdown-css": "^5.8.1",
     "js-beautify": "^1.15.4",
     "lighthouse-viewer": "^0.1.235",
+    "marked": "^13.0.3",
     "minimatch": "^9.0.4",
     "pace-js": "^1.2.4",
     "query-string": "^8.2.0",
